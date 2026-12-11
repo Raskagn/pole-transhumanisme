@@ -1,6 +1,16 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SYNTHÈSE PÔLE TRANSHUMANISME</title>
+
+<style>
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -11,41 +21,63 @@ body {
     line-height: 1.8;
 }
 
+/* EN-TÊTE */
+
 header {
     background: #243b53;
     color: white;
-    padding: 45px 20px;
+    padding: 55px 20px;
     text-align: center;
 }
 
 header h1 {
     font-size: 30px;
+    letter-spacing: 1px;
 }
 
 header h2 {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: normal;
+    max-width: 800px;
+    margin: 20px auto;
 }
+
+header p {
+    color: #cbd5e1;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* MENU */
 
 nav {
     background: #172b4d;
-    padding: 15px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 5px;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-nav a {
+nav button {
+    background: transparent;
+    border: none;
     color: white;
-    text-decoration: none;
-    padding: 10px 14px;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 14px;
     border-radius: 5px;
 }
 
-nav a:hover, nav a.active {
+nav button:hover,
+nav button.active {
     background: #45678c;
 }
+
+/* CONTENU */
 
 .conteneur {
     max-width: 950px;
@@ -53,13 +85,13 @@ nav a:hover, nav a.active {
     background: white;
     padding: 40px;
     border-radius: 10px;
-    box-shadow: 0 2px 10px #0000000c;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
 h3 {
     color: #243b53;
     border-bottom: 2px solid #e3eaf1;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
     margin-top: 35px;
 }
 
@@ -67,7 +99,19 @@ h4 {
     color: #526579;
 }
 
-a {
+p {
+    font-size: 16px;
+}
+
+.document {
+    background: #f4f6f9;
+    border-left: 4px solid #243b53;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.document a {
     color: #315d8a;
 }
 
@@ -75,33 +119,438 @@ img {
     max-width: 100%;
     height: auto;
     border-radius: 8px;
+    margin: 15px 0;
 }
 
-.document {
-    background: #f4f6f9;
-    border-left: 4px solid #243b53;
-    padding: 18px;
-    margin: 20px 0;
+/* RUBRIQUES */
+
+.page {
+    display: none;
 }
+
+.page.active {
+    display: block;
+}
+
+/* SOMMAIRE */
+
+.sommaire {
+    background: #f3f6fa;
+    padding: 25px;
+    border-left: 4px solid #294c7a;
+}
+
+.sommaire a {
+    display: block;
+    color: #294c7a;
+    text-decoration: none;
+    padding: 5px 0;
+}
+
+.sommaire a:hover {
+    text-decoration: underline;
+}
+
+/* PIED DE PAGE */
 
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 30px;
     color: #718096;
+    font-size: 13px;
 }
 
+/* MOBILE */
+
 @media(max-width: 600px) {
+    header {
+        padding: 35px 15px;
+    }
+
     header h1 {
         font-size: 23px;
+    }
+
+    header h2 {
+        font-size: 18px;
+    }
+
+    nav {
+        position: relative;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav button {
+        width: 100%;
     }
 
     .conteneur {
         margin: 15px;
         padding: 22px;
     }
-
-    nav {
-        flex-direction: column;
-        text-align: center;
-    }
 }
+</style>
+</head>
+
+<body>
+
+<!-- EN-TÊTE PRINCIPAL -->
+
+<header>
+    <p>ESPACE DOCUMENTAIRE ET DE RÉFLEXION</p>
+
+    <h1>SYNTHÈSE PÔLE TRANSHUMANISME</h1>
+
+    <h2>
+        La mort de la mort par la technique
+        est-elle compatible avec la foi catholique ?
+    </h2>
+</header>
+
+<!-- MENU DE NAVIGATION -->
+
+<nav>
+    <button class="active" onclick="afficherPage('accueil', this)">
+        Accueil
+    </button>
+
+    <button onclick="afficherPage('transhumanisme', this)">
+        Documents transhumanistes
+    </button>
+
+    <button onclick="afficherPage('catholicisme', this)">
+        Foi catholique
+    </button>
+
+    <button onclick="afficherPage('actualite', this)">
+        Actualité
+    </button>
+
+    <button onclick="afficherPage('synthese', this)">
+        Synthèse générale
+    </button>
+</nav>
+
+
+<!-- PAGE D'ACCUEIL -->
+
+<section id="accueil" class="page active">
+
+<main class="conteneur">
+
+    <h3>Bienvenue sur l'espace documentaire</h3>
+
+    <p>
+        Cet espace rassemble les documents, les réflexions,
+        les actualités et les analyses consacrés à la question
+        du transhumanisme et de sa compatibilité avec la foi catholique.
+    </p>
+
+    <p>
+        L'objectif est de confronter les ambitions scientifiques
+        et technologiques du transhumanisme à la conception
+        chrétienne de l'homme, de la mort et de la vie éternelle.
+    </p>
+
+    <h3>Sommaire</h3>
+
+    <div class="sommaire">
+
+        <a href="#" onclick="afficherPage('transhumanisme'); return false;">
+            01 — Documents transhumanistes
+        </a>
+
+        <a href="#" onclick="afficherPage('catholicisme'); return false;">
+            02 — Documents de foi catholique
+        </a>
+
+        <a href="#" onclick="afficherPage('actualite'); return false;">
+            03 — Actualité
+        </a>
+
+        <a href="#" onclick="afficherPage('synthese'); return false;">
+            04 — Synthèse générale
+        </a>
+
+    </div>
+
+    <h3>Problématique centrale</h3>
+
+    <p>
+        Le développement des technologies visant à repousser
+        les limites biologiques de l'être humain soulève
+        des questions fondamentales : la mort est-elle
+        une limite que l'homme doit chercher à supprimer ?
+        Quelle place donner à la technique ? Et comment
+        comprendre ces ambitions à la lumière de la foi catholique ?
+    </p>
+
+</main>
+</section>
+
+
+<!-- DOCUMENTS TRANSHUMANISTES -->
+
+<section id="transhumanisme" class="page">
+
+<main class="conteneur">
+
+    <h3>I. DOCUMENTS TRANSHUMANISTES</h3>
+
+    <p>
+        Cette rubrique rassemble les ouvrages, articles,
+        études scientifiques et textes de référence
+        consacrés au transhumanisme.
+    </p>
+
+    <h3>Documents et ouvrages</h3>
+
+    <!-- MODÈLE DE DOCUMENT À DUPLIQUER -->
+
+    <div class="document">
+
+        <h4>Titre du document</h4>
+
+        <p>
+            Présentation du document, de son auteur,
+            de ses idées principales et de son intérêt
+            pour notre réflexion.
+        </p>
+
+        <a href="https://exemple.com" target="_blank">
+            Consulter le document
+        </a>
+
+    </div>
+
+    <!-- AJOUTER D'AUTRES DOCUMENTS ICI -->
+
+    <h3>Images et illustrations</h3>
+
+    <p>Ajouter ici des images en rapport avec le transhumanisme.</p>
+
+    <!-- EXEMPLE :
+    <img src="images/transhumanisme.jpg"
+         alt="Illustration du transhumanisme">
+    -->
+
+</main>
+</section>
+
+
+<!-- DOCUMENTS FOI CATHOLIQUE -->
+
+<section id="catholicisme" class="page">
+
+<main class="conteneur">
+
+    <h3>II. DOCUMENTS DE FOI CATHOLIQUE</h3>
+
+    <p>
+        Cette rubrique rassemble les textes bibliques,
+        les documents du Magistère, les textes pontificaux
+        et les références théologiques permettant
+        d'étudier la question du transhumanisme
+        à la lumière de la foi catholique.
+    </p>
+
+    <h3>Bible et théologie</h3>
+
+    <div class="document">
+
+        <h4>Référence biblique ou théologique</h4>
+
+        <p>
+            Ajouter ici le passage, son contexte,
+            son interprétation et son intérêt pour le sujet.
+        </p>
+
+        <a href="https://www.vatican.va/" target="_blank">
+            Consulter le Vatican
+        </a>
+
+    </div>
+
+    <h3>Documents du Magistère</h3>
+
+    <div class="document">
+
+        <h4>Titre du document</h4>
+
+        <p>
+            Ajouter ici une présentation du texte
+            et des enseignements qu'il apporte.
+        </p>
+
+        <a href="https://www.vatican.va/" target="_blank">
+            Consulter le document
+        </a>
+
+    </div>
+
+    <!-- AJOUTER D'AUTRES DOCUMENTS ICI -->
+
+</main>
+</section>
+
+
+<!-- ACTUALITÉ -->
+
+<section id="actualite" class="page">
+
+<main class="conteneur">
+
+    <h3>III. ACTUALITÉ</h3>
+
+    <p>
+        Cette rubrique permet de suivre les évolutions
+        scientifiques, technologiques, médicales
+        et les débats de société liés au transhumanisme.
+    </p>
+
+    <h3>Actualités scientifiques et technologiques</h3>
+
+    <div class="document">
+
+        <h4>Titre de l'actualité</h4>
+
+        <p>
+            Ajouter ici un résumé de l'information,
+            sa date de publication et les enjeux
+            qu'elle soulève.
+        </p>
+
+        <p><strong>Date :</strong> À compléter</p>
+
+        <a href="https://exemple.com" target="_blank">
+            Lire l'article original
+        </a>
+
+    </div>
+
+    <!-- AJOUTER LES ACTUALITÉS ICI -->
+
+    <h3>Débats et réflexions</h3>
+
+    <p>
+        Ajouter ici les débats contemporains
+        concernant les limites de la technique,
+        l'intelligence artificielle, la médecine
+        et l'avenir de l'humanité.
+    </p>
+
+</main>
+</section>
+
+
+<!-- SYNTHÈSE GÉNÉRALE -->
+
+<section id="synthese" class="page">
+
+<main class="conteneur">
+
+    <h3>IV. SYNTHÈSE GÉNÉRALE</h3>
+
+    <p>
+        Cette rubrique rassemble les éléments issus
+        des documents transhumanistes, des textes
+        de foi catholique et de l'actualité.
+    </p>
+
+    <h3>Introduction</h3>
+
+    <p>
+        Présenter ici la problématique générale :
+        la mort de la mort par la technique
+        est-elle compatible avec la foi catholique ?
+    </p>
+
+    <h3>I. Les ambitions du transhumanisme</h3>
+
+    <p>
+        Présenter les objectifs du mouvement,
+        les arguments de ses penseurs et les possibilités
+        envisagées par les progrès technologiques.
+    </p>
+
+    <h3>II. La conception catholique de l'homme et de la mort</h3>
+
+    <p>
+        Présenter la vision chrétienne de la personne humaine,
+        de la finitude, de la mort, de la résurrection
+        et de la vie éternelle.
+    </p>
+
+    <h3>III. Les enjeux éthiques et théologiques</h3>
+
+    <p>
+        Étudier les convergences, les divergences
+        et les interrogations soulevées par
+        le développement des technologies.
+    </p>
+
+    <h3>IV. Confrontation des arguments</h3>
+
+    <p>
+        Développer ici l'analyse des différents arguments
+        et les mettre en perspective.
+    </p>
+
+    <h3>V. Conclusion générale</h3>
+
+    <p>
+        Rédiger ici la conclusion de la réflexion collective.
+    </p>
+
+</main>
+</section>
+
+
+<!-- PIED DE PAGE -->
+
+<footer>
+    SYNTHÈSE PÔLE TRANSHUMANISME
+    <br>
+    Espace documentaire et de réflexion
+</footer>
+
+
+<!-- SCRIPT DE NAVIGATION -->
+
+<script>
+
+function afficherPage(id, bouton) {
+
+    // Masquer toutes les pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Afficher la page sélectionnée
+    document.getElementById(id).classList.add('active');
+
+    // Enlever le style actif de tous les boutons
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Activer le bouton sélectionné
+    if (bouton) {
+        bouton.classList.add('active');
+    } else {
+        document.querySelectorAll('nav button').forEach(btn => {
+            if (btn.getAttribute('onclick').includes("'" + id + "'")) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    // Revenir en haut de page
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
